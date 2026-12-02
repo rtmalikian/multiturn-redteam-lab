@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multiturn-redteam"
+version = "0.1.0"
+description = "Multi-turn adversarial testing of LLMs: Crescendo, many-shot and foot-in-the-door strategies against a deterministic simulated target"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Raphael Malikian", email = "rtmalikian@gmail.com" }]
+keywords = ["llm", "red-teaming", "ai-safety", "adversarial-testing", "jailbreak"]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+multiturn-redteam = "multiturn_redteam.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+multiturn_redteam = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
